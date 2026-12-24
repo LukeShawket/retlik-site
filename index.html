@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Retlik: turn Python scripts into tools your team can click</title>
-<meta name="description" content="A free, open source Windows app for messy data. Write one small Python class and get a tool with a form. Join CSV, Excel, JSON and Parquet files with SQL.">
+<title>Retlik: query and clean your data files like a database</title>
+<meta name="description" content="A free, open source Windows app for working with data. Open CSV, Excel, JSON and Parquet files as tables, clean them without code, query them with SQL and connect to live databases.">
 <link rel="canonical" href="https://lukeshawket.github.io/retlik-site/">
 <meta property="og:title" content="Retlik">
-<meta property="og:description" content="Turn your Python scripts into tools your team can click. Free and open source.">
+<meta property="og:description" content="Open your data files as tables, clean them without code, query them with SQL and connect to live databases. Free and open source.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lukeshawket.github.io/retlik-site/">
 <meta property="og:image" content="https://lukeshawket.github.io/retlik-site/images/light.png">
@@ -65,6 +65,11 @@ th,td{text-align:left;padding:.5rem .8rem;border-top:1px solid var(--line);verti
 th{font-weight:650}
 .demo table{font-size:.95rem;white-space:nowrap}
 .demo th:first-child,.demo td:first-child{padding-left:1.4rem}
+.intro{margin:1.1rem 0 2.25rem}
+figure{margin:0;border-radius:14px;overflow:hidden}
+figure pre{padding:1.4rem 0 1rem}
+figcaption{padding:.9rem 1.4rem 1.2rem;font-size:1rem;border-top:1px solid #2c4a68}
+figcaption b{color:var(--mark)}
 .under{margin-top:1rem;color:var(--soft)}
 section{padding-block:clamp(3.5rem,8vw,6rem)}
 .white{background:var(--paper)}
@@ -93,61 +98,32 @@ details p{margin-top:.6rem}
 footer{display:flex;flex-wrap:wrap;gap:.6rem 1.75rem;margin-top:3.5rem;padding-top:1.5rem;border-top:1px solid #2c4a68}
 .end footer p{margin:0 auto 0 0}
 @media(max-width:860px){.demo,.two{grid-template-columns:minmax(0,1fr)}.tools{columns:1}}
-@media(max-width:480px){.top{gap:1rem}pre{font-size:.78rem}}
+@media(min-width:861px){.flip>:first-child{order:2}.flip{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}}
+@media(max-width:480px){.top{gap:1rem}.opt{display:none}pre{font-size:.78rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <header class="wrap top">
   <a class="brand" href="./"><img src="icon.png" alt="" width="36" height="36">Retlik</a>
+  <a class="opt" href="#plugins">Plugins</a>
   <a href="#questions">Questions</a>
   <a href="https://github.com/LukeShawket/retlik">GitHub</a>
 </header>
 
 <main>
 <div class="wrap hero">
-  <h1>Turn your Python scripts into tools your team can click.</h1>
-  <p class="lead">You write one small class. Retlik gives it a form, your data, a results table and an export button.</p>
+  <h1>Query your files like a database.</h1>
+  <p class="lead">Retlik is a free desktop app for working with data. Open CSV, Excel, JSON and Parquet files as tables, clean them without code, query them with SQL, and connect to your live databases.</p>
   <div class="get">
     <a class="btn" data-download href="https://github.com/LukeShawket/retlik/releases/latest">Download for Windows</a>
     <a href="https://github.com/LukeShawket/retlik">See the source code</a>
   </div>
-  <p class="note"><span data-version></span>Free and open source. For 64-bit Windows 10 and 11. No Python or admin rights needed.</p>
+  <p class="note"><span data-version></span>Free and open source. For 64-bit Windows 10 and 11. No coding, account or admin rights needed.</p>
 </div>
 
 <div class="wrap">
-  <div class="demo">
-    <div class="code">
-      <h3>What you write</h3>
-      <pre tabindex="0" aria-label="Plugin code"><code><span>class MaskEmails:</span><span>    title = "Mask Emails"</span><span>    input_schema = [</span><span data-for="columns">        {"id": "columns", "type": "multiselect",</span><span data-for="columns">         "label": "Email columns", "options": "columns"},</span><span data-for="keep">        {"id": "keep", "type": "slider", "min": 0,</span><span data-for="keep">         "max": 4, "label": "Letters to keep"},</span><span data-for="domain">        {"id": "domain", "type": "checkbox",</span><span data-for="domain">         "label": "Keep the domain"},</span><span>    ]</span><span> </span><span>    def start_app(self, df=None, db=None):</span><span>        df = df.copy()</span><span data-for="keep">        n = self.inputs["keep"]</span><span data-for="domain">        end = r"@\2" if self.inputs["domain"] else ""</span><span data-for="columns">        for c in self.inputs["columns"]:</span><span>            df[c] = df[c].str.replace(</span><span>                rf"^(.{{0,{n}}})[^@]*@(.*)$",</span><span>                r"\1***" + end, regex=True)</span><span>        return df</span></code></pre>
-    </div>
-    <div>
-      <h3>What your team gets</h3>
-      <form id="form">
-        <fieldset class="field" data-field="columns">
-          <legend>Email columns</legend>
-          <div class="checks">
-            <label><input type="checkbox" name="columns" value="email" checked> email</label>
-            <label><input type="checkbox" name="columns" value="manager"> manager</label>
-          </div>
-        </fieldset>
-        <div class="field" data-field="keep">
-          <label class="t" for="keep">Letters to keep: <output id="n" for="keep">1</output></label>
-          <input id="keep" type="range" min="0" max="4" value="1">
-        </div>
-        <div class="field" data-field="domain">
-          <label class="one"><input id="domain" type="checkbox" checked> Keep the domain</label>
-        </div>
-      </form>
-      <div class="scroll" tabindex="0" role="region" aria-label="Result">
-        <table>
-          <thead><tr><th>name</th><th>email</th><th>manager</th></tr></thead>
-          <tbody id="rows"></tbody>
-        </table>
-      </div>
-    </div>
-  </div>
-  <p class="under">Try the form. The lines that made each field light up.</p>
+  <img class="shot" src="images/light.png" width="1280" height="800" alt="Retlik with two tables open: a SQL query joins sales to cities, and the revenue of each city is listed below">
 </div>
 
 <section class="wrap stack">
@@ -159,13 +135,16 @@ footer{display:flex;flex-wrap:wrap;gap:.6rem 1.75rem;margin-top:3.5rem;padding-t
     </div>
     <img class="shot" src="images/folder.png" width="1280" height="800" loading="lazy" alt="Retlik after importing a folder: five tables from CSV, JSON, Parquet and Excel files, with orders open">
   </div>
-  <div class="two">
+  <div class="two flip">
     <div>
-      <h2>Join a spreadsheet to a CSV with SQL</h2>
-      <p>The SQL editor runs on DuckDB, with joins, window functions and pivots. It suggests your own tables and columns as you type, and keeps a log of every run.</p>
-      <p>Learning SQL? Practise on files you already have. There is no server to set up and no account to make.</p>
+      <h2>Ask questions across all your tables</h2>
+      <p>Join a CSV to a spreadsheet, or to a live table on a server, in one query. The SQL editor runs on DuckDB, suggests your own tables and columns as you type, and keeps a log of every run.</p>
+      <p>Not into SQL? Filter, sort and edit in the table itself, or use the built-in tools below. And if you're learning it, you can practise on files you already have, with no server to set up.</p>
     </div>
-    <img class="shot" src="images/dark.png" width="1280" height="800" loading="lazy" alt="The SQL editor of Retlik, joining sales to cities, with the result below">
+    <figure class="code">
+      <pre tabindex="0" aria-label="Example query"><code><span>SELECT c.country, sum(o.price) AS revenue</span><span class="on">FROM orders o</span><span class="on">JOIN shop_live.public.customers c ON c.id = o.customer_id</span><span>GROUP BY ALL</span><span>ORDER BY revenue DESC</span></code></pre>
+      <figcaption><b>orders</b> is a CSV file on your computer. <b>shop_live</b> is a PostgreSQL server.</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -192,8 +171,8 @@ footer{display:flex;flex-wrap:wrap;gap:.6rem 1.75rem;margin-top:3.5rem;padding-t
 </div>
 
 <section class="wrap">
-  <h2>Use live tables from your servers too</h2>
-  <p style="margin-top:1.1rem">Copy server tables into your workspace, or leave them where they are and join them with your own files.</p>
+  <h2>Connect to your live databases</h2>
+  <p style="margin-top:1.1rem">Copy server tables into your workspace, or use them live, where they are. Either way, you can browse them, run tools on them and join them with your own files.</p>
   <div class="servers scroll" tabindex="0" role="region" aria-label="Supported servers">
     <table>
       <thead><tr><th>Server</th><th>What it needs</th></tr></thead>
@@ -206,18 +185,57 @@ footer{display:flex;flex-wrap:wrap;gap:.6rem 1.75rem;margin-top:3.5rem;padding-t
 </section>
 
 <div class="white">
+<section class="wrap" id="plugins">
+  <h2>Need a tool that isn't there? Add it.</h2>
+  <p class="intro">Plugins add your own tools to Retlik. Using one takes no code: add the file someone sent you, fill in the form and press Run. If you know a little Python, you can also write one, and Retlik builds the form for you.</p>
+  <div class="demo">
+    <div class="code">
+      <h3>What you write</h3>
+      <pre tabindex="0" aria-label="Plugin code"><code><span>class MaskEmails:</span><span>    title = "Mask Emails"</span><span>    input_schema = [</span><span data-for="columns">        {"id": "columns", "type": "multiselect",</span><span data-for="columns">         "label": "Email columns", "options": "columns"},</span><span data-for="keep">        {"id": "keep", "type": "slider", "min": 0,</span><span data-for="keep">         "max": 4, "label": "Letters to keep"},</span><span data-for="domain">        {"id": "domain", "type": "checkbox",</span><span data-for="domain">         "label": "Keep the domain"},</span><span>    ]</span><span> </span><span>    def start_app(self, df=None, db=None):</span><span>        df = df.copy()</span><span data-for="keep">        n = self.inputs["keep"]</span><span data-for="domain">        end = r"@\2" if self.inputs["domain"] else ""</span><span data-for="columns">        for c in self.inputs["columns"]:</span><span>            df[c] = df[c].str.replace(</span><span>                rf"^(.{{0,{n}}})[^@]*@(.*)$",</span><span>                r"\1***" + end, regex=True)</span><span>        return df</span></code></pre>
+    </div>
+    <div>
+      <h3>What people see</h3>
+      <form id="form">
+        <fieldset class="field" data-field="columns">
+          <legend>Email columns</legend>
+          <div class="checks">
+            <label><input type="checkbox" name="columns" value="email" checked> email</label>
+            <label><input type="checkbox" name="columns" value="manager"> manager</label>
+          </div>
+        </fieldset>
+        <div class="field" data-field="keep">
+          <label class="t" for="keep">Letters to keep: <output id="n" for="keep">1</output></label>
+          <input id="keep" type="range" min="0" max="4" value="1">
+        </div>
+        <div class="field" data-field="domain">
+          <label class="one"><input id="domain" type="checkbox" checked> Keep the domain</label>
+        </div>
+      </form>
+      <div class="scroll" tabindex="0" role="region" aria-label="Result">
+        <table>
+          <thead><tr><th>name</th><th>email</th><th>manager</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <p class="under">Try the form. The lines that made each field light up.</p>
+</section>
+</div>
+
 <section class="wrap" id="questions">
   <h2>Questions people ask</h2>
   <div class="faq">
+    <details open><summary>Do I need to know Python or SQL?</summary><p>No. Opening, filtering, editing, cleaning, pivoting and exporting all work without code. SQL is there when you want it, and Python is only for writing your own plugins.</p></details>
+    <details><summary>How do I get my results out?</summary><p>Export to Excel, CSV, Parquet, JSON or text, or put a whole database into one Excel workbook with a sheet for each table. You can also save your work as a <code>.duckdb</code> file and open it again later.</p></details>
     <details><summary>Why does Windows warn me about the installer?</summary><p>It isn't code-signed yet, so Windows doesn't recognize the publisher. The <a href="https://github.com/LukeShawket/retlik/releases/latest">release page</a> has a SHA-256 checksum to verify your download, and all the code is public.</p></details>
-    <details><summary>Do my coworkers need Python?</summary><p>No. The installer brings everything. They install Retlik, add the plugin file you send them, and run it.</p></details>
+    <details><summary>Do my coworkers need Python?</summary><p>No. The installer brings everything. They install Retlik and start using it, and plugins you send them work too.</p></details>
     <details><summary>Does my data leave my computer?</summary><p>Retlik has no account, telemetry or cloud. Data only goes to a server if you connect one and save a table to it.</p></details>
     <details><summary>Does it change my files?</summary><p>CSV, Excel, JSON, Parquet and text files are only read. A <code>.duckdb</code> file is a database, so edits are saved straight into it.</p></details>
     <details><summary>Does it work on a Mac or Linux?</summary><p>There is no installer for them yet. You can <a href="https://github.com/LukeShawket/retlik#from-source">run it from source</a>, but it has only been tested on Windows.</p></details>
     <details><summary>Are plugins safe?</summary><p>Plugins are ordinary Python and can do anything Python can. Only add ones from people you trust.</p></details>
   </div>
 </section>
-</div>
 
 <div class="end">
 <section class="wrap">
